@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-18T22:30:22.924Z",
+  "updatedAt": "2026-11-30T05:37:52.159Z",
   "source": "https://legendarnaliga.sk/tim/dynamo-typilsi/",
   "team": {
     "name": "Dynamo TyPilsi",
@@ -16,13 +16,13 @@
       {
         "position": 1,
         "team": "Dynamo TyPilsi",
-        "played": 3,
+        "played": 4,
         "won": 3,
-        "wonOt": 0,
+        "wonOt": 1,
         "lostOt": 0,
         "lost": 0,
-        "score": "17-9",
-        "points": 9
+        "score": "24-15",
+        "points": 11
       },
       {
         "position": 2,
@@ -59,6 +59,17 @@
       },
       {
         "position": 5,
+        "team": "FBC Lions Bratislava",
+        "played": 5,
+        "won": 1,
+        "wonOt": 0,
+        "lostOt": 1,
+        "lost": 3,
+        "score": "19-30",
+        "points": 4
+      },
+      {
+        "position": 6,
         "team": "Hurikán Oldboys Bratislava",
         "played": 3,
         "won": 1,
@@ -66,17 +77,6 @@
         "lostOt": 0,
         "lost": 2,
         "score": "13-14",
-        "points": 3
-      },
-      {
-        "position": 6,
-        "team": "FBC Lions Bratislava",
-        "played": 4,
-        "won": 1,
-        "wonOt": 0,
-        "lostOt": 0,
-        "lost": 3,
-        "score": "13-23",
         "points": 3
       },
       {
@@ -99,21 +99,29 @@
       "league": "Legendárna florbalová liga",
       "club": "Dynamo TyPilsi",
       "me": {
-        "number": null,
-        "games": 0,
+        "number": 24,
+        "games": 1,
         "goals": 0,
         "assists": 0,
         "points": 0,
         "pim": 0
       },
       "team": {
-        "played": 3,
-        "won": 3,
+        "played": 4,
+        "won": 4,
         "lost": 0,
-        "goalsFor": 17,
-        "goalsAgainst": 9
+        "goalsFor": 24,
+        "goalsAgainst": 15
       },
       "players": [
+        {
+          "number": 81,
+          "name": "Peter Čuporák",
+          "goals": 7,
+          "assists": 0,
+          "points": 7,
+          "pim": 0
+        },
         {
           "number": 10,
           "name": "Matúš Medžo",
@@ -123,12 +131,12 @@
           "pim": 0
         },
         {
-          "number": 81,
-          "name": "Peter Čuporák",
-          "goals": 5,
-          "assists": 0,
-          "points": 5,
-          "pim": 0
+          "number": 67,
+          "name": "Mário Porubec",
+          "goals": 3,
+          "assists": 1,
+          "points": 4,
+          "pim": 2
         },
         {
           "number": 61,
@@ -147,12 +155,28 @@
           "pim": 0
         },
         {
-          "number": 67,
-          "name": "Mário Porubec",
+          "number": 90,
+          "name": "Matej Beňo",
+          "goals": 0,
+          "assists": 3,
+          "points": 3,
+          "pim": 4
+        },
+        {
+          "number": 20,
+          "name": "Jakub Král",
           "goals": 2,
           "assists": 0,
           "points": 2,
-          "pim": 2
+          "pim": 0
+        },
+        {
+          "number": 21,
+          "name": "Michal Guba",
+          "goals": 2,
+          "assists": 0,
+          "points": 2,
+          "pim": 0
         },
         {
           "number": 69,
@@ -163,19 +187,19 @@
           "pim": 0
         },
         {
+          "number": 96,
+          "name": "Dominik Hanzalík",
+          "goals": 1,
+          "assists": 1,
+          "points": 2,
+          "pim": 9
+        },
+        {
           "number": 72,
           "name": "Ervín Lušpay",
           "goals": 0,
           "assists": 2,
           "points": 2,
-          "pim": 0
-        },
-        {
-          "number": 20,
-          "name": "Jakub Král",
-          "goals": 1,
-          "assists": 0,
-          "points": 1,
           "pim": 0
         },
         {
@@ -195,6 +219,14 @@
           "pim": 2
         },
         {
+          "number": 13,
+          "name": "Viliam Szász",
+          "goals": 0,
+          "assists": 1,
+          "points": 1,
+          "pim": 0
+        },
+        {
           "number": 85,
           "name": "Ladislav Mókus",
           "goals": 0,
@@ -209,14 +241,6 @@
           "assists": 1,
           "points": 1,
           "pim": 0
-        },
-        {
-          "number": 90,
-          "name": "Matej Beňo",
-          "goals": 0,
-          "assists": 1,
-          "points": 1,
-          "pim": 2
         },
         {
           "number": 14,
@@ -235,16 +259,16 @@
           "pim": 0
         },
         {
-          "number": 21,
-          "name": "Michal Guba",
+          "number": 24,
+          "name": "Juraj Paluš",
           "goals": 0,
           "assists": 0,
           "points": 0,
           "pim": 0
         },
         {
-          "number": 96,
-          "name": "Dominik Hanzalík",
+          "number": 29,
+          "name": "Samuel Hrstka",
           "goals": 0,
           "assists": 0,
           "points": 0,
@@ -280,9 +304,14 @@
           "date": "2026-11-28T15:30",
           "opponent": "FBC Lions Bratislava",
           "home": false,
-          "score": null,
-          "result": null,
-          "played": false
+          "score": "7:6",
+          "result": "W",
+          "played": true,
+          "events": {
+            "goals": 0,
+            "assists": 0,
+            "penalties": 0
+          }
         },
         {
           "date": "2026-12-12T11:00",
