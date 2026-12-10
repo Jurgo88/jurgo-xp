@@ -227,6 +227,20 @@ export const apps: AppDef[] = [
     menu: 'none',
   },
   {
+    id: 'slots',
+    icon: '/icons/slots.svg',
+    title: { en: 'Lucky Reels', sk: 'Lucky Reels' },
+    seoTitle: { en: 'Lucky Reels – slot machine in PixiJS', sk: 'Lucky Reels – výherný automat v PixiJS' },
+    label: { en: 'Lucky Reels', sk: 'Lucky Reels' },
+    description: {
+      en: 'Lucky Reels: a 5-reel slot machine built with PixiJS v8, WebGL and TypeScript. Seeded RNG, 10 paylines, wilds, scatters and free spins. Play money only.',
+      sk: 'Lucky Reels: výherný automat s 5 valcami v PixiJS v8, WebGL a TypeScripte. Seedované RNG, 10 výherných línií, wild, scatter a free spiny. Iba virtuálne kredity.',
+    },
+    width: 760,
+    height: 640,
+    menu: 'none',
+  },
+  {
     // prank: a fake installer (desktop icon is the GTA VI logo, Jurgo's choice)
     id: 'gta-setup',
     icon: '/icons/gta6.png',
