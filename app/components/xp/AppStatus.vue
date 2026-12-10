@@ -29,10 +29,11 @@ const text = computed(() => {
     case 'contact': return gameStatus('contact').value || profile.email
     case 'assistant': return l({ en: 'AI answers from my CV and this site · it can make mistakes', sk: 'AI odpovedá z môjho CV a tohto webu · môže sa mýliť' })
     case 'paint': return gameStatus('paint').value || l({ en: 'Draw something and sign the guestbook', sk: 'Nakresli niečo a podpíš sa do knihy návštev' })
-    case 'games': return t('objects', { n: 2 })
+    case 'games': return t('objects', { n: 3 })
     // the games write their own line (time, moves, hints)
     case 'minesweeper':
-    case 'solitaire': return gameStatus(props.id).value || l(appById(props.id)!.label)
+    case 'solitaire':
+    case 'slots': return gameStatus(props.id).value || l(appById(props.id)!.label)
     case 'gta-setup': return gameStatus('gta-setup').value || l({ en: 'Setup Wizard', sk: 'Sprievodca inštaláciou' })
     default: return String(blogPosts.length)
   }

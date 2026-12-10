@@ -85,3 +85,13 @@ that answers recruiters' questions about Jurgo. It posts to `/api/assistant`, a 
   Without the key the window shows "Offline" and points to e-mail.
 - A Messenger-style "Jurgo AI has just signed in" popup appears once per session ~20 s after the desktop shows.
 - Analytics events: `assistant_message`, `assistant_nudge`.
+
+## Lucky Reels (hra v PixiJS)
+
+Výherný automat v okne `/slots` (Hry). Iba virtuálne kredity.
+
+- `app/game/slots/` – čistá logika bez PixiJS: seedované RNG (mulberry32, každý spin sa dá prehrať zo seedu), reel stripy, 10 línií, vyhodnotenie (wild, scatter, free spiny), stav a uloženie do localStorage.
+- `app/game/slots/render/` – PixiJS v8: atlas textúr (symboly kreslené ako vektory, aj rozmazané verzie), valce, marquee so žiarovkami, výherné línie, častice, Web Audio zvuky.
+- `app/components/apps/SlotsApp.vue` – HTML ovládanie nad canvasom; PixiJS sa načíta dynamicky až pri otvorení okna a pri zatvorení sa zničí.
+- Font Bungee (OFL) je v `public/fonts/bungee/`, načíta sa len v hre.
+- Testy: `npm test` (Vitest). RTP simulácia s 1 000 000 spinmi vypíše RTP (cieľ 92–96 %). Výplaty sa ladia cez `REEL_WEIGHTS` v `reels.ts`.

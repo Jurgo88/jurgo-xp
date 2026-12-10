@@ -7,6 +7,7 @@ const { pathFor } = useApps()
 const games: { id: AppId; note: { en: string; sk: string } }[] = [
   { id: 'minesweeper', note: { en: 'Beginner, Intermediate, Expert', sk: 'Začiatočník, pokročilý, expert' } },
   { id: 'solitaire', note: { en: 'Klondike, draw one or three', sk: 'Klondike, po jednej alebo tri' } },
+  { id: 'slots', note: { en: 'Slot machine in PixiJS / WebGL, play money only', sk: 'Výherný automat v PixiJS / WebGL, len virtuálne kredity' } },
 ]
 </script>
 
@@ -15,8 +16,8 @@ const games: { id: AppId; note: { en: string; sk: string } }[] = [
     <h2>{{ l(appById('games')!.label) }}</h2>
     <p class="lead">
       {{ l({
-        en: 'Built from scratch in Vue and TypeScript, no game libraries. A small break from reading CVs.',
-        sk: 'Napísané od nuly vo Vue a TypeScripte, bez herných knižníc. Malá pauza od čítania životopisov.',
+        en: 'Built from scratch in Vue and TypeScript (Lucky Reels renders with PixiJS). A small break from reading CVs.',
+        sk: 'Napísané od nuly vo Vue a TypeScripte (Lucky Reels kreslí PixiJS). Malá pauza od čítania životopisov.',
       }) }}
     </p>
     <div class="files">

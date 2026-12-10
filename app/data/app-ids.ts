@@ -20,6 +20,7 @@ export const appIds = [
   'games',
   'minesweeper',
   'solitaire',
+  'slots',
   'gta-setup',
 ] as const
 

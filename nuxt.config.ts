@@ -37,7 +37,7 @@ export default defineNuxtConfig({
     // don't make phones download them up front.
     'build:manifest'(manifest) {
       for (const [key, entry] of Object.entries(manifest)) {
-        if (/node_modules\/(webamp|posthog-js)\//.test(key)) entry.prefetch = false
+        if (/node_modules\/(webamp|posthog-js|pixi\.js|@pixi)\/|app\/game\/slots\/render\//.test(key)) entry.prefetch = false
       }
     },
   },

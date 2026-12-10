@@ -245,6 +245,26 @@ export const projects: Project[] = [
     note: L('The demo needs an account.', 'Demo vyžaduje prihlásenie.'),
   },
   {
+    id: 'lucky-reels',
+    folder: 'apps',
+    name: L('Lucky Reels (slot machine)', 'Lucky Reels (výherný automat)'),
+    stack: ['PixiJS v8', 'WebGL', 'TypeScript', 'Vitest', 'Web Audio API'],
+    description: L(
+      'A 5-reel slot machine with 10 paylines, wilds, scatters and free spins, rendered with PixiJS / WebGL. Play money only.',
+      'Výherný automat s 5 valcami, 10 líniami, wild, scatter a free spinmi, vykreslený v PixiJS / WebGL. Iba virtuálne kredity.',
+    ),
+    url: '/slots',
+    repo: 'https://github.com/Jurgo88/jurgo-xp/tree/main/app/game/slots',
+    role: L('Author: game logic, rendering, animation, sound and tests.', 'Autor: herná logika, rendering, animácie, zvuk aj testy.'),
+    highlights: [
+      L('Game rules are pure TypeScript with no PixiJS dependency; every spin comes from a seeded RNG (mulberry32), so any result can be replayed.', 'Pravidlá sú čistý TypeScript bez závislosti na PixiJS; každý spin vychádza zo seedovaného RNG (mulberry32), takže sa dá presne zopakovať.'),
+      L('All symbols are drawn as vectors and baked once into a single texture atlas, including motion-blur variants; the ticker loop allocates nothing.', 'Všetky symboly sú nakreslené ako vektory a raz zapečené do jedného atlasu textúr vrátane rozmazaných verzií; ticker loop nič nealokuje.'),
+      L('Reel spin-up, motion blur, left-to-right stops with bounce, payline highlights, coin particles and a BIG WIN banner.', 'Rozbeh valcov, rozmazanie, postupné zastavovanie s bounce efektom, výherné línie, mince a nápis BIG WIN.'),
+      L('Vitest unit tests for paylines, wilds, scatters and free spins, plus a 1,000,000-spin simulation that keeps the RTP at about 94 %.', 'Vitest testy pre línie, wild, scatter a free spiny a simulácia 1 000 000 spinov, ktorá drží RTP okolo 94 %.'),
+      L('PixiJS loads only when the window opens and is fully destroyed on close.', 'PixiJS sa načíta až pri otvorení okna a pri zatvorení sa celé uvoľní.'),
+    ],
+  },
+  {
     id: 'parking',
     folder: 'apps',
     name: L('Company parking lottery', 'Firemné parkovanie losovaním'),
