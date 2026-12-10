@@ -10,7 +10,8 @@
     "preview": "nuxt preview",
     "typecheck": "nuxt typecheck",
     "postinstall": "nuxt prepare",
-    "floorball": "node scripts/fetch-floorball.mjs"
+    "floorball": "node scripts/fetch-floorball.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.10.0",
@@ -20,6 +21,7 @@
     "marked": "^14.1.4",
     "nuxt": "^4.6.4",
     "pinia": "^4.1.0",
+    "pixi.js": "^8.23.0",
     "posthog-js": "^1.451.2",
     "vue": "^3.5.45",
     "vue-router": "^5.5.1",
@@ -30,6 +32,7 @@
     "@types/node": "^22.20.5",
     "node-html-parser": "^9.0.7",
     "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.3.14"
   }
 }
