@@ -1,12 +1,17 @@
 import { Container, Graphics } from 'pixi.js'
-import type { Evaluation } from '../evaluate'
+import type { Evaluation, LineWin, ScatterWin } from '../evaluate'
 import { PAYLINES } from '../paylines'
 import { REELS } from '../reels'
 import type { Reel } from './Reel'
-import { CELL_H, REEL_FRAME, REEL_W, cellCenter } from './layout'
+import { CELL_H, LINE_COLORS, REEL_FRAME, REEL_W, cellCenter } from './layout'
 
-const LINE_COLORS = [0xe01e26, 0x2ea8ff, 0x3ccf4e, 0xffb000, 0xd04cff, 0xff6a3d, 0x00d1c1, 0xff4f9a, 0x9be22d, 0xffffff]
-const STEP_TIME = 1.1 // s each line stays highlighted
+const STEP_TIME = 1.4 // s each line stays highlighted
+
+/** What is highlighted right now: every win, one payline, or the scatter. */
+export type WinStep =
+  | { kind: 'all', total: number }
+  | { kind: 'line', win: LineWin }
+  | { kind: 'scatter', win: ScatterWin, freeSpins: number }
 
 /**
  * Shows the winning paylines one after another (all of them together first)
@@ -17,10 +22,13 @@ export class WinLines {
   readonly view = new Container()
   private readonly g = new Graphics()
   /** cells to pulse for each step: flat [reel, row, reel, row, ...] */
-  private steps: { lines: number[], cells: number[] }[] = []
+  private steps: { lines: number[], cells: number[], info: WinStep }[] = []
   private step = -1
   private t = 0
   private pulseT = 0
+
+  /** called whenever the highlighted step changes (null = cleared) */
+  onStep: ((step: WinStep | null) => void) | null = null
 
   constructor(private readonly reels: Reel[]) {
     this.view.addChild(this.g)
@@ -32,13 +40,15 @@ export class WinLines {
 
   show(ev: Evaluation): void {
     this.clear()
-    const all = { lines: ev.lines.map(l => l.line), cells: [] as number[] }
+    const multi = ev.lines.length + (ev.scatter ? 1 : 0) > 1
+    const single: WinStep = ev.lines[0] ? { kind: 'line', win: ev.lines[0] } : { kind: 'scatter', win: ev.scatter!, freeSpins: ev.freeSpins }
+    const all = { lines: ev.lines.map(l => l.line), cells: [] as number[], info: multi ? { kind: 'all', total: ev.total } as WinStep : single }
     for (const l of ev.lines) for (const [r, row] of l.cells) all.cells.push(r, row)
     if (ev.scatter) for (const [r, row] of ev.scatter.cells) all.cells.push(r, row)
     this.steps.push(all)
-    if (ev.lines.length + (ev.scatter ? 1 : 0) > 1) {
-      for (const l of ev.lines) this.steps.push({ lines: [l.line], cells: l.cells.flat() })
-      if (ev.scatter) this.steps.push({ lines: [], cells: ev.scatter.cells.flat() })
+    if (multi) {
+      for (const l of ev.lines) this.steps.push({ lines: [l.line], cells: l.cells.flat(), info: { kind: 'line', win: l } })
+      if (ev.scatter) this.steps.push({ lines: [], cells: ev.scatter.cells.flat(), info: { kind: 'scatter', win: ev.scatter, freeSpins: ev.freeSpins } })
     }
     this.step = -1
     this.next()
@@ -49,6 +59,7 @@ export class WinLines {
     this.step = -1
     this.g.clear()
     for (const r of this.reels) r.resetCells()
+    this.onStep?.(null)
   }
 
   update(dt: number): void {
@@ -66,6 +77,7 @@ export class WinLines {
     this.step = (this.step + 1) % this.steps.length
     this.t = 0
     this.draw(this.steps[this.step]!.lines)
+    this.onStep?.(this.steps[this.step]!.info)
   }
 
   private draw(lines: number[]): void {

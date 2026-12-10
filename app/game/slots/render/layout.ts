@@ -16,6 +16,9 @@ export const COLORS = {
   payline: 0xe01e26,
 } as const
 
+/** One colour per payline (win highlight and the paytable diagrams). */
+export const LINE_COLORS = [0xe01e26, 0x2ea8ff, 0x3ccf4e, 0xffb000, 0xd04cff, 0xff6a3d, 0x00d1c1, 0xff4f9a, 0x9be22d, 0xffffff] as const
+
 export const MARQUEE = { x: 60, y: 12, w: 880, h: 118, r: 22 }
 
 export const REEL_FRAME = { x: 40, y: 148, w: 920, h: 458, r: 18 }

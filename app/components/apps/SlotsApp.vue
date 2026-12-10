@@ -3,7 +3,9 @@ import {
   AUTO_SPINS, MAX_BET, MIN_BET, STORAGE_KEY, betDown, betUp, canSpin, deserialize, initialState,
   isBroke, maxBet, randomSeed, refill, serialize, shouldStopAuto, spin, spinFromSeed, type SlotsState, type SpinResult,
 } from '~/game/slots'
-import type { SlotsAudio, SlotsRenderer } from '~/game/slots/render'
+import { COUNT_MULTIPLIER, FREE_SPINS_AWARD, LINE_COUNT, PAYLINES, PAYTABLE, SCATTER, type SymbolId } from '~/game/slots'
+import type { SlotsAudio, SlotsRenderer, WinStep } from '~/game/slots/render'
+import { LINE_COLORS } from '~/game/slots/render/layout'
 import { useWindowsStore } from '~/stores/windows'
 
 // Lucky Reels: the rules are pure functions in app/game/slots, the reels are
@@ -32,6 +34,10 @@ const autoLeft = ref(0)
 const muted = ref(true)
 const message = ref('')
 const lastResult = ref<SpinResult | null>(null)
+const winStep = ref<WinStep | null>(null)
+const showPaytable = ref(false)
+const symbolImgs = ref<Partial<Record<SymbolId, string>>>({})
+const closeBtn = ref<HTMLButtonElement | null>(null)
 
 let renderer: SlotsRenderer | null = null
 let audio: SlotsAudio | null = null
@@ -52,6 +58,46 @@ const symbolNames: Record<string, { en: string; sk: string }> = {
   star: { en: 'star (wild)', sk: 'hviezda (wild)' },
   diamond: { en: 'diamond (scatter)', sk: 'diamant (scatter)' },
 }
+const nameOf = (id: SymbolId) => l(symbolNames[id]!).replace(/ \(.*\)$/, '')
+
+/** Caption under the reels for the highlighted win. */
+const winCaption = computed(() => {
+  const s = winStep.value
+  if (!s) return ''
+  if (s.kind === 'all') return l({ en: `Total win ${fmt(s.total)}`, sk: `Spolu výhra ${fmt(s.total)}` })
+  if (s.kind === 'line') {
+    const w = s.win
+    return l({
+      en: `Line ${w.line + 1}: ${w.count}× ${nameOf(w.symbol)} = ${fmt(w.amount)}`,
+      sk: `Línia ${w.line + 1}: ${w.count}× ${nameOf(w.symbol)} = ${fmt(w.amount)}`,
+    })
+  }
+  return l({
+    en: `${s.win.count}× diamond = ${fmt(s.win.amount)} + ${s.freeSpins} free spins`,
+    sk: `${s.win.count}× diamant = ${fmt(s.win.amount)} + ${s.freeSpins} free spinov`,
+  })
+})
+
+// ---- paytable ----
+const lineBet = computed(() => game.value.bet / LINE_COUNT)
+const payRows = computed(() =>
+  (Object.entries(PAYTABLE) as [SymbolId, number][])
+    .filter(([id]) => id !== SCATTER)
+    .sort((a, b) => b[1] - a[1])
+    .map(([id, base]) => ({ id, name: l(symbolNames[id]!), pays: [3, 4, 5].map(n => base * COUNT_MULTIPLIER[n]! * lineBet.value) })),
+)
+const scatterPays = computed(() => [3, 4, 5].map(n => PAYTABLE[SCATTER] * COUNT_MULTIPLIER[n]! * game.value.bet))
+const hex = (c: number) => `#${c.toString(16).padStart(6, '0')}`
+
+async function openPaytable() {
+  showPaytable.value = true
+  await nextTick()
+  closeBtn.value?.focus()
+  if (renderer && !Object.keys(symbolImgs.value).length) {
+    try { symbolImgs.value = await renderer.symbolImages() } catch (err) { console.warn('[slots] paytable images', err) }
+  }
+}
+
 /** Screen-reader description of the middle row after a spin. */
 const reelsLabel = computed(() => {
   const r = lastResult.value
@@ -130,7 +176,9 @@ async function doSpin(fromAuto = false) {
     const lines = ev.lines.length
     message.value = result.bigWin
       ? l({ en: `BIG WIN! ${fmt(ev.total)} credits`, sk: `BIG WIN! ${fmt(ev.total)} kreditov` })
-      : l({
+      : ev.total < before.bet && !result.wasFreeSpin
+        ? l({ en: `Returned ${fmt(ev.total)} of your ${before.bet} bet`, sk: `Vrátené ${fmt(ev.total)} z ${before.bet} stávky` })
+        : l({
           en: `You win ${fmt(ev.total)}${lines ? ` on ${lines} line${lines > 1 ? 's' : ''}` : ''}`,
           sk: `Výhra ${fmt(ev.total)}${lines ? ` na ${lines} ${lines === 1 ? 'línii' : 'líniách'}` : ''}`,
         })
@@ -201,7 +249,7 @@ onMounted(async () => {
     audio.setMuted(muted.value)
     // start from a random, but valid, reel position
     const { stops } = spinFromSeed(randomSeed(), game.value.bet)
-    const r = await mod.SlotsRenderer.create(stage.value, stops, { onReelStop: i => audio?.reelStop(i) })
+    const r = await mod.SlotsRenderer.create(stage.value, stops, { onReelStop: i => audio?.reelStop(i), onWinStep: s => { winStep.value = s } })
     if (!alive) { r.destroy(); return }
     renderer = r
     ready.value = true
@@ -235,6 +283,7 @@ onBeforeUnmount(() => {
         <p v-else-if="failed" class="overlay">
           {{ l({ en: 'This browser can’t run WebGL, so the reels can’t be drawn.', sk: 'Tento prehliadač nepodporuje WebGL, valce sa nedajú vykresliť.' }) }}
         </p>
+        <p v-if="winCaption" class="caption" aria-live="polite">{{ winCaption }}</p>
       </div>
 
       <div class="panel">
@@ -275,6 +324,12 @@ onBeforeUnmount(() => {
               Auto{{ autoLeft ? ` ${autoLeft}` : '' }}
             </button>
             <button
+              type="button" class="gold small info" :aria-label="l({ en: 'Paytable and rules', sk: 'Výplatná tabuľka a pravidlá' })"
+              :aria-expanded="showPaytable" @click="openPaytable"
+            >
+              i
+            </button>
+            <button
               type="button" class="gold small mute" :aria-pressed="!muted"
               :aria-label="muted ? l({ en: 'Turn sound on', sk: 'Zapnúť zvuk' }) : l({ en: 'Mute', sk: 'Stlmiť' })"
               @click="toggleMute"
@@ -295,6 +350,53 @@ onBeforeUnmount(() => {
             >
               {{ spinLabel }}
             </button>
+          </div>
+        </div>
+        <div
+          v-if="showPaytable" class="paytable" role="dialog" aria-modal="true"
+          :aria-label="l({ en: 'Paytable', sk: 'Výplatná tabuľka' })"
+          @keydown.esc.stop.prevent="showPaytable = false"
+        >
+          <div class="pt-head">
+            <h3>{{ l({ en: 'Paytable', sk: 'Výplatná tabuľka' }) }}</h3>
+            <button ref="closeBtn" type="button" class="gold small" :aria-label="l({ en: 'Close paytable', sk: 'Zavrieť tabuľku' })" @click="showPaytable = false">✕</button>
+          </div>
+          <p class="pt-lead">
+            {{ l({
+              en: `Your bet ${game.bet} is split over ${LINE_COUNT} lines = ${lineBet} per line. Amounts below are in credits for your current bet.`,
+              sk: `Tvoja stávka ${game.bet} sa delí na ${LINE_COUNT} línií = ${lineBet} na líniu. Sumy nižšie sú v kreditoch pre aktuálnu stávku.`,
+            }) }}
+          </p>
+          <table class="pt-table">
+            <thead><tr><th /><th>3×</th><th>4×</th><th>5×</th></tr></thead>
+            <tbody>
+              <tr v-for="r in payRows" :key="r.id">
+                <th scope="row"><img v-if="symbolImgs[r.id]" :src="symbolImgs[r.id]" alt=""><span>{{ r.name }}</span></th>
+                <td v-for="(p, i) in r.pays" :key="i">{{ fmt(p) }}</td>
+              </tr>
+              <tr class="scatter">
+                <th scope="row"><img v-if="symbolImgs.diamond" :src="symbolImgs.diamond" alt=""><span>{{ l(symbolNames.diamond!) }}</span></th>
+                <td v-for="(p, i) in scatterPays" :key="i">{{ fmt(p) }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul class="pt-rules">
+            <li>{{ l({ en: 'Line wins need 3, 4 or 5 matching symbols in a row, starting from the leftmost reel, along one of the 10 lines.', sk: 'Výhra na línii = 3, 4 alebo 5 rovnakých symbolov za sebou od ľavého valca po jednej z 10 línií.' }) }}</li>
+            <li>{{ l({ en: 'The star is WILD: it stands in for any symbol except the diamond.', sk: 'Hviezda je WILD: nahradí akýkoľvek symbol okrem diamantu.' }) }}</li>
+            <li>{{ l({ en: `3 or more diamonds anywhere pay × your whole bet and give ${FREE_SPINS_AWARD} free spins at the same bet.`, sk: `3 a viac diamantov kdekoľvek platí × celá stávka a dá ${FREE_SPINS_AWARD} free spinov s rovnakou stávkou.` }) }}</li>
+            <li>{{ l({ en: 'Each line pays only its best win; wins on different lines add up.', sk: 'Každá línia platí len svoju najvyššiu výhru; výhry na rôznych líniách sa sčítajú.' }) }}</li>
+            <li>{{ l({ en: 'A win of 10× your bet or more is a BIG WIN. Return to player is about 94 %.', sk: 'Výhra 10× stávka a viac je BIG WIN. Návratnosť (RTP) je približne 94 %.' }) }}</li>
+          </ul>
+          <h4>{{ l({ en: 'The 10 lines', sk: '10 výherných línií' }) }}</h4>
+          <div class="pt-lines">
+            <figure v-for="(line, i) in PAYLINES" :key="i" class="pt-line">
+              <div class="mini" :style="{ '--c': hex(LINE_COLORS[i]!) }">
+                <template v-for="row in 3" :key="row">
+                  <span v-for="(r, reel) in line" :key="reel" :class="{ on: r === row - 1 }" />
+                </template>
+              </div>
+              <figcaption>{{ i + 1 }}</figcaption>
+            </figure>
           </div>
         </div>
         <p class="note">{{ l({ en: 'Play money only. No real bets, no purchases.', sk: 'Iba virtuálne kredity. Žiadne skutočné peniaze ani nákupy.' }) }}</p>
@@ -360,6 +462,38 @@ button:disabled { cursor: default; opacity: .5; }
 button:focus-visible { outline: 3px solid #4cff7a; outline-offset: 2px; }
 .note { margin: 6px 0 0; text-align: center; font: 11px/1.2 Tahoma, sans-serif; color: #d9a62e; opacity: .8; }
 
+.caption {
+  position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); margin: 0; white-space: nowrap;
+  background: rgba(0, 0, 0, .78); color: #fff4d6; border: 2px solid #d9a62e; border-radius: 999px;
+  padding: 3px 14px; font-size: 14px; pointer-events: none;
+}
+.info { font-size: 15px; width: 34px; text-transform: lowercase; font-style: italic; }
+.cabinet { position: relative; }
+.paytable {
+  position: absolute; inset: 0; z-index: 2; overflow: auto; padding: 12px 16px;
+  background: rgba(23, 7, 7, .97); color: #fff4d6; font: 13px/1.35 Tahoma, sans-serif;
+}
+.pt-head { display: flex; justify-content: space-between; align-items: center; }
+.paytable h3, .paytable h4 { margin: 0; font-family: Bungee, 'Arial Black', sans-serif; color: #f6c445; font-weight: normal; }
+.paytable h3 { font-size: 20px; }
+.paytable h4 { font-size: 14px; margin-top: 10px; }
+.pt-lead { margin: 6px 0 8px; }
+.pt-table { width: 100%; border-collapse: collapse; }
+.pt-table th, .pt-table td { padding: 3px 6px; border-bottom: 1px solid rgba(217, 166, 46, .3); text-align: right; }
+.pt-table thead th { color: #d9a62e; }
+.pt-table tbody th { text-align: left; font-weight: normal; }
+.pt-table tbody th img { width: 30px; height: 30px; vertical-align: middle; margin-right: 8px; background: #fafaf5; border-radius: 4px; }
+.pt-table td { font: bold 15px 'Courier New', monospace; color: #ffb000; }
+.pt-table tr.scatter td { color: #4cff7a; }
+.pt-rules { margin: 8px 0 0; padding-left: 18px; }
+.pt-rules li { margin: 2px 0; }
+.pt-lines { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 6px; }
+.pt-line { margin: 0; text-align: center; }
+.mini { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 3px; background: #000; border: 1px solid #d9a62e; border-radius: 4px; }
+.mini span { aspect-ratio: 1; background: #fafaf5; border-radius: 1px; }
+.mini span.on { background: var(--c); }
+.pt-line figcaption { font-size: 11px; color: #d9a62e; }
+
 @media (max-width: 620px) {
   .slots { padding: 4px; }
   /* portrait phone: keep the reels at their natural aspect and centre everything */
@@ -373,5 +507,7 @@ button:focus-visible { outline: 3px solid #4cff7a; outline-offset: 2px; }
   .spin { width: 76px; height: 76px; }
   .gold { font-size: 13px; padding: 10px 12px; }
   .gold.small { padding: 10px; }
+  .caption { font-size: 12px; }
+  .pt-lines { grid-template-columns: repeat(5, 1fr); gap: 4px; }
 }
 </style>

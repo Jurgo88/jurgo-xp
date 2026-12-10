@@ -7,7 +7,8 @@ import { CELL_H, COLORS, DESIGN_H, DESIGN_W, REEL_FRAME, REEL_Y } from './layout
 import { Marquee } from './Marquee'
 import { Particles } from './Particles'
 import { Reel } from './Reel'
-import { WinLines } from './WinLines'
+import { WinLines, type WinStep } from './WinLines'
+import type { SymbolId } from '../symbols'
 
 const MIN_SPIN = 0.7 // s before the first reel may stop
 const STOP_GAP = 0.2 // s between reels stopping, left to right
@@ -16,6 +17,8 @@ const START_STAGGER = 0.06
 export interface SlotsRendererOptions {
   /** called when each reel lands (sound) */
   onReelStop?: (reel: number) => void
+  /** highlighted win changed (for the caption under the reels) */
+  onWinStep?: (step: WinStep | null) => void
 }
 
 /**
@@ -65,6 +68,7 @@ export class SlotsRenderer {
       .poly([REEL_FRAME.x + REEL_FRAME.w + 2, midY - 12, REEL_FRAME.x + REEL_FRAME.w - 14, midY, REEL_FRAME.x + REEL_FRAME.w + 2, midY + 12]).fill(COLORS.payline)
 
     this.winLines = new WinLines(this.reels)
+    this.winLines.onStep = step => this.opts.onWinStep?.(step)
     this.particles = new Particles(atlas)
     this.stage.addChild(this.marquee.view, frame, ...this.reels.map(r => r.view), payline, this.winLines.view, this.particles.view)
 
@@ -132,6 +136,15 @@ export class SlotsRenderer {
     this.marquee.setExcited(false)
   }
 
+  /** PNG data URLs of the symbol textures, for the HTML paytable. */
+  symbolImages(): Record<SymbolId, string> {
+    const out = {} as Record<SymbolId, string>
+    for (const [id, tex] of Object.entries(this.atlas.symbols) as [SymbolId, (typeof this.atlas.symbols)[SymbolId]][]) {
+      out[id] = this.app.renderer.extract.canvas({ target: tex }).toDataURL?.('image/png') ?? ''
+    }
+    return out
+  }
+
   /** Pause rendering while the window is minimised. */
   setPaused(paused: boolean): void {
     if (paused) this.app.ticker.stop()
@@ -146,6 +159,7 @@ export class SlotsRenderer {
     this.resolveSpin?.()
     this.resolveSpin = null
     for (const r of this.reels) r.onStopped = null
+    this.winLines.onStep = null
     this.app.destroy(true, { children: true, texture: true, textureSource: true })
     this.atlas.destroy()
   }
