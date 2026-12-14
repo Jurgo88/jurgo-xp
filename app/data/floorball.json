@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T05:37:42.160Z",
+  "updatedAt": "2026-12-14T05:42:51.733Z",
   "source": "https://legendarnaliga.sk/tim/dynamo-typilsi/",
   "team": {
     "name": "Dynamo TyPilsi",
@@ -15,6 +15,17 @@
     "rows": [
       {
         "position": 1,
+        "team": "Dynamo TyPilsi",
+        "played": 5,
+        "won": 4,
+        "wonOt": 1,
+        "lostOt": 0,
+        "lost": 0,
+        "score": "34-19",
+        "points": 14
+      },
+      {
+        "position": 2,
         "team": "ŠK Lido Bratislava",
         "played": 4,
         "won": 4,
@@ -25,36 +36,25 @@
         "points": 12
       },
       {
-        "position": 2,
-        "team": "Dynamo TyPilsi",
-        "played": 4,
-        "won": 3,
-        "wonOt": 1,
-        "lostOt": 0,
-        "lost": 0,
-        "score": "24-15",
-        "points": 11
-      },
-      {
         "position": 3,
         "team": "JElita-Pirates Bratislava",
-        "played": 4,
-        "won": 2,
+        "played": 5,
+        "won": 3,
         "wonOt": 0,
         "lostOt": 0,
         "lost": 2,
-        "score": "23-19",
-        "points": 6
+        "score": "32-22",
+        "points": 9
       },
       {
         "position": 4,
         "team": "Tsunami Riders Bratislava",
-        "played": 4,
+        "played": 5,
         "won": 2,
         "wonOt": 0,
         "lostOt": 0,
-        "lost": 2,
-        "score": "21-18",
+        "lost": 3,
+        "score": "25-28",
         "points": 6
       },
       {
@@ -82,12 +82,12 @@
       {
         "position": 7,
         "team": "HP Hlavne Prišli Bratislava",
-        "played": 4,
+        "played": 5,
         "won": 0,
         "wonOt": 0,
         "lostOt": 1,
-        "lost": 3,
-        "score": "10-21",
+        "lost": 4,
+        "score": "13-30",
         "points": 1
       }
     ]
@@ -100,26 +100,26 @@
       "club": "Dynamo TyPilsi",
       "me": {
         "number": 24,
-        "games": 1,
+        "games": 2,
         "goals": 0,
         "assists": 0,
         "points": 0,
-        "pim": 0
+        "pim": 2
       },
       "team": {
-        "played": 4,
-        "won": 4,
+        "played": 5,
+        "won": 5,
         "lost": 0,
-        "goalsFor": 24,
-        "goalsAgainst": 15
+        "goalsFor": 34,
+        "goalsAgainst": 19
       },
       "players": [
         {
           "number": 81,
           "name": "Peter Čuporák",
           "goals": 7,
-          "assists": 0,
-          "points": 7,
+          "assists": 1,
+          "points": 8,
           "pim": 0
         },
         {
@@ -137,6 +137,14 @@
           "assists": 1,
           "points": 4,
           "pim": 2
+        },
+        {
+          "number": 72,
+          "name": "Ervín Lušpay",
+          "goals": 2,
+          "assists": 2,
+          "points": 4,
+          "pim": 0
         },
         {
           "number": 61,
@@ -187,6 +195,14 @@
           "pim": 0
         },
         {
+          "number": 27,
+          "name": "Branislav Bulla",
+          "goals": 1,
+          "assists": 1,
+          "points": 2,
+          "pim": 0
+        },
+        {
           "number": 96,
           "name": "Dominik Hanzalík",
           "goals": 1,
@@ -195,16 +211,8 @@
           "pim": 9
         },
         {
-          "number": 72,
-          "name": "Ervín Lušpay",
-          "goals": 0,
-          "assists": 2,
-          "points": 2,
-          "pim": 0
-        },
-        {
-          "number": 27,
-          "name": "Branislav Bulla",
+          "number": 17,
+          "name": "Tomáš Ralbovský",
           "goals": 1,
           "assists": 0,
           "points": 1,
@@ -251,20 +259,12 @@
           "pim": 0
         },
         {
-          "number": 17,
-          "name": "Tomáš Ralbovský",
-          "goals": 0,
-          "assists": 0,
-          "points": 0,
-          "pim": 0
-        },
-        {
           "number": 24,
           "name": "Juraj Paluš",
           "goals": 0,
           "assists": 0,
           "points": 0,
-          "pim": 0
+          "pim": 2
         },
         {
           "number": 29,
@@ -317,9 +317,14 @@
           "date": "2026-12-12T11:00",
           "opponent": "Tsunami Riders Bratislava",
           "home": true,
-          "score": null,
-          "result": null,
-          "played": false
+          "score": "10:4",
+          "result": "W",
+          "played": true,
+          "events": {
+            "goals": 0,
+            "assists": 0,
+            "penalties": 1
+          }
         },
         {
           "date": "2027-01-09T08:00",
