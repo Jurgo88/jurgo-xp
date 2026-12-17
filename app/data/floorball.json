@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T05:42:51.733Z",
+  "updatedAt": "2026-12-17T05:36:12.145Z",
   "source": "https://legendarnaliga.sk/tim/dynamo-typilsi/",
   "team": {
     "name": "Dynamo TyPilsi",
@@ -115,6 +115,14 @@
       },
       "players": [
         {
+          "number": 10,
+          "name": "Matúš Medžo",
+          "goals": 7,
+          "assists": 4,
+          "points": 11,
+          "pim": 0
+        },
+        {
           "number": 81,
           "name": "Peter Čuporák",
           "goals": 7,
@@ -123,10 +131,18 @@
           "pim": 0
         },
         {
-          "number": 10,
-          "name": "Matúš Medžo",
-          "goals": 3,
-          "assists": 3,
+          "number": 72,
+          "name": "Ervín Lušpay",
+          "goals": 2,
+          "assists": 4,
+          "points": 6,
+          "pim": 0
+        },
+        {
+          "number": 73,
+          "name": "Timotej Dedinský",
+          "goals": 1,
+          "assists": 5,
           "points": 6,
           "pim": 0
         },
@@ -139,14 +155,6 @@
           "pim": 2
         },
         {
-          "number": 72,
-          "name": "Ervín Lušpay",
-          "goals": 2,
-          "assists": 2,
-          "points": 4,
-          "pim": 0
-        },
-        {
           "number": 61,
           "name": "Patrik Bachan",
           "goals": 1,
@@ -155,20 +163,28 @@
           "pim": 0
         },
         {
-          "number": 73,
-          "name": "Timotej Dedinský",
-          "goals": 1,
-          "assists": 2,
+          "number": 90,
+          "name": "Matej Beňo",
+          "goals": 0,
+          "assists": 4,
+          "points": 4,
+          "pim": 4
+        },
+        {
+          "number": 27,
+          "name": "Branislav Bulla",
+          "goals": 2,
+          "assists": 1,
           "points": 3,
           "pim": 0
         },
         {
-          "number": 90,
-          "name": "Matej Beňo",
-          "goals": 0,
-          "assists": 3,
-          "points": 3,
-          "pim": 4
+          "number": 17,
+          "name": "Tomáš Ralbovský",
+          "goals": 2,
+          "assists": 0,
+          "points": 2,
+          "pim": 0
         },
         {
           "number": 20,
@@ -187,18 +203,18 @@
           "pim": 0
         },
         {
+          "number": 68,
+          "name": "Rastislav Laššo",
+          "goals": 2,
+          "assists": 0,
+          "points": 2,
+          "pim": 2
+        },
+        {
           "number": 69,
           "name": "Martin Pressburger",
           "goals": 2,
           "assists": 0,
-          "points": 2,
-          "pim": 0
-        },
-        {
-          "number": 27,
-          "name": "Branislav Bulla",
-          "goals": 1,
-          "assists": 1,
           "points": 2,
           "pim": 0
         },
@@ -209,22 +225,6 @@
           "assists": 1,
           "points": 2,
           "pim": 9
-        },
-        {
-          "number": 17,
-          "name": "Tomáš Ralbovský",
-          "goals": 1,
-          "assists": 0,
-          "points": 1,
-          "pim": 0
-        },
-        {
-          "number": 68,
-          "name": "Rastislav Laššo",
-          "goals": 1,
-          "assists": 0,
-          "points": 1,
-          "pim": 2
         },
         {
           "number": 13,
